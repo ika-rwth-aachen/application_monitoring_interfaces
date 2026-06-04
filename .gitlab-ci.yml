@@ -1,0 +1,15 @@
+stages:
+  - Industrial CI
+
+# === Industrial CI ============================================================
+
+ROS2 Jazzy:
+  stage: Industrial CI
+  trigger:
+    include:
+      - project: fb-fi/ops/templates/ci-templates
+        ref: main
+        file: .industrial_ci.template.yml
+    strategy: depend
+  variables:
+    ROS_DISTRO: jazzy
