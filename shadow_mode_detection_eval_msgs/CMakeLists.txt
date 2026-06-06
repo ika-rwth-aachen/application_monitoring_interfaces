@@ -8,6 +8,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   msg/AggregatedMetrics.msg
   msg/DetectionEvalMetrics.msg
   msg/FrameMetrics.msg
+  msg/ModelInfo.msg
   DEPENDENCIES
     std_msgs
 )
