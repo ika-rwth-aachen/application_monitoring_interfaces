@@ -13,6 +13,7 @@ The messages are published by the `ShadowModeEvaluatorRule` in the `event_detect
 
 | Type | Description |
 | --- | --- |
-| [`DetectionEvalMetrics`](msg/DetectionEvalMetrics.msg) | Top-level message published each evaluation cycle; combines a threshold flag, per-frame metrics, and rolling-window aggregations |
+| [`DetectionEvalMetrics`](msg/DetectionEvalMetrics.msg) | Top-level message published each evaluation cycle; combines model metadata, a threshold flag, per-frame metrics, and rolling-window aggregations |
+| [`ModelInfo`](msg/ModelInfo.msg) | Optional metadata for one ML model: name, version, checkpoint identifier, and a free-form description field |
 | [`FrameMetrics`](msg/FrameMetrics.msg) | Per-frame divergence metrics: matched/unmatched object counts, mean Δposition, Δyaw, Δconfidence, and class mismatches |
 | [`AggregatedMetrics`](msg/AggregatedMetrics.msg) | Rolling-window statistics over the last N frames: mean, std, P50/P90 for position and yaw deltas, divergence ratio, class mismatch rate, and detection count ratio |
