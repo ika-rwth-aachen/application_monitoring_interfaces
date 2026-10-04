@@ -1,5 +1,5 @@
-# Rolling-window aggregation of FrameMetrics over the last N evaluation cycles.
-# Provides statistical summaries to detect systematic model biases over time.
+# Rolling-window aggregation of FrameMetrics over the last N evaluated frames plus the
+# state of the temporal confirmation logic (CUSUM) and trigger statistics.
 
 # Number of frames included in this aggregation window
 int32 window_size
@@ -26,3 +26,22 @@ float64 class_mismatch_rate
 # Mean ratio of candidate detections to baseline detections (N_candidate / N_baseline)
 # Values > 1.0 indicate the candidate detects more objects on average
 float64 mean_detection_count_ratio
+
+# Discrepancy score D_t statistics
+float64 mean_discrepancy_score
+float64 max_discrepancy_score
+
+# CUSUM state per monitored channel (all arrays indexed like cusum_channels)
+string[] cusum_channels
+float64[] cusum_upper           # upper one-sided statistic S+
+float64[] cusum_lower           # lower one-sided statistic S- (two-sided channels only, else 0)
+float64[] reference_mu
+float64[] reference_sigma
+bool reference_ready            # false during warm-up (no SYSTEMATIC triggers)
+
+# Counters since start of the rule
+int32 frames_evaluated
+int32 unpaired_frames           # frames of one model without counterpart of the other
+int32 triggers_fired
+int32 triggers_suppressed
+float64 budget_remaining_s

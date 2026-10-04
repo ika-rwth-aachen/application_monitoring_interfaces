@@ -1,5 +1,6 @@
-# Top-level message published by the ShadowModeEvaluatorRule on every evaluation cycle.
-# Combines the current frame's metrics with rolling-window aggregated statistics.
+# Top-level message published by the ShadowModeEvaluatorRule for every evaluated frame pair.
+# Combines the frame's metrics, the per-object discrepancies, trigger decisions and
+# rolling-window aggregated statistics.
 
 std_msgs/Header header
 
@@ -7,15 +8,20 @@ std_msgs/Header header
 ModelInfo baseline_model
 ModelInfo candidate_model
 
-# True when at least one trigger threshold was exceeded in this frame (no hysteresis applied).
-# The recording trigger uses an additional hysteresis on top of this flag.
+# True when a (non-suppressed) recording was triggered in this frame
 bool threshold_exceeded
 
-# Human-readable description of which threshold(s) were exceeded (empty if none)
+# Human-readable summary of the trigger(s) in this frame (empty if none)
 string trigger_reason
 
-# Metrics for the current evaluation frame
+# Metrics for the current frame
 FrameMetrics frame
 
-# Rolling-window aggregated metrics
+# Objects with a discrepancy category other than AGREEMENT
+ObjectDiscrepancy[] discrepancies
+
+# Trigger decisions in this frame (empty in most frames; includes suppressed triggers)
+TriggerEvent[] triggers
+
+# Rolling-window aggregated metrics and temporal state
 AggregatedMetrics window
