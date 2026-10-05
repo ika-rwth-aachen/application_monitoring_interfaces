@@ -27,9 +27,17 @@ float64 class_mismatch_rate
 # Values > 1.0 indicate the candidate detects more objects on average
 float64 mean_detection_count_ratio
 
-# Discrepancy score D_t statistics
+# Discrepancy score D_t statistics over the window (frame-averaged: every frame weighs equally,
+# empty frames count as 0, so these depend on the traffic density)
 float64 mean_discrepancy_score
 float64 max_discrepancy_score
+
+# Object-pooled discrepancy rate 1 - n_AGREEMENT / N: share of all objects (matched pairs counted once)
+# whose category is not AGREEMENT. Independent of how objects are distributed over frames and symmetric
+# in baseline / candidate; total_discrepancy_rate is the single scalar for the compared model pair.
+float64 window_discrepancy_rate   # pooled over the frames of this window
+float64 total_discrepancy_rate    # pooled over all frames since start of the rule
+int64[] total_category_counts     # object counts per DiscrepancyCategory since start of the rule
 
 # CUSUM state per monitored channel (all arrays indexed like cusum_channels)
 string[] cusum_channels
