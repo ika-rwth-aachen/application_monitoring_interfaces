@@ -15,7 +15,7 @@ ROS 2 message definitions for the **live shadow-mode evaluation** of 3D object d
 
 Without ground truth, neither model can be declared correct. The messages therefore describe *where and how the two models disagree*, using the baseline as reference, not as truth. Hence the categories are named `BASELINE_ONLY` / `CANDIDATE_ONLY` and not false negative / false positive.
 
-The messages are published by the `ShadowModeEvaluatorRule` of the [`event_detector_recording_trigger_plugin`](https://gitlab.ika.rwth-aachen.de/fb-fi/its-modules/analysis/event_detector_recording_trigger) for **every evaluated baseline/candidate frame pair** (identical header stamps), independent of whether a recording is triggered. The rule processes each frame pair in three stages, which the messages mirror:
+As an exemplary use case, the messages are published by the `ShadowModeEvaluatorRule` of the [`event_detector_recording_trigger_plugin`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) for **every evaluated baseline/candidate frame pair** (identical header stamps), independent of whether a recording is triggered. The rule processes each frame pair in three stages, which the messages mirror:
 
 | Stage | What happens | Reflected in |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The messages are published by the `ShadowModeEvaluatorRule` of the [`event_detec
 | Confirm | M-of-N persistence of structural discrepancies; CUSUM on frame-level channels | `ObjectDiscrepancy.persistence_hits` / `confirmed`, [`AggregatedMetrics`](msg/AggregatedMetrics.msg) |
 | Decide | Trigger classes `ACUTE` / `SYSTEMATIC` / `POINT`, limited by cooldown and recording budget | [`TriggerEvent`](msg/TriggerEvent.msg) |
 
-In a typical deployment, the [`event_detector_db_recording_plugin`](https://gitlab.ika.rwth-aachen.de/fb-fi/its-modules/analysis/event_detector_db_recording) stores every message in MongoDB, while raw sensor data is only recorded on trigger.
+In the above mentioned exemplary use case, the [`event_detector_db_recording_plugin`](https://github.com/ika-rwth-aachen/event_detector_db_recording) stores every `DetectionEvalMetrics` message in MongoDB, while raw sensor data is only recorded on trigger.
 
 ## Message Overview
 
@@ -88,7 +88,7 @@ Use the pooled rates to compare models. `mean_discrepancy_score` weighs every fr
 - **Sign:** all residuals are *candidate − baseline*.
 - **Matched pairs only:** residuals are `NaN` for objects without a matched counterpart.
 - **Frames:**
-  - `dx`, `dy` (and `mean_dx`, `mean_dy`) are given in the frame of the object lists (`header.frame_id`, e.g. a site frame such as `roundabout`).
+  - `dx`, `dy` (and `mean_dx`, `mean_dy`) are given in the frame of the object lists (`header.frame_id`).
   - `d_lon` / `d_lat` are along / across the heading of the baseline object, with `d_lat` positive to the left. They are independent of the object-list frame.
 - **Size:** `dl_rel`, `dw_rel`, `dh_rel` are relative to the baseline dimensions, e.g. `0.1` = candidate box is 10 % longer.
 - **Yaw:** `dyaw` is wrapped to [−π, π].

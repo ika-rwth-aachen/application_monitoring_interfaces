@@ -1,4 +1,4 @@
-# Top-level message published by the ShadowModeEvaluatorRule for every evaluated frame pair.
+# Top-level message published by, e.g., the ShadowModeEvaluatorRule for every evaluated frame pair.
 # Combines the frame's metrics, the per-object discrepancies, trigger decisions and
 # rolling-window aggregated statistics.
 
@@ -20,7 +20,7 @@ FrameMetrics frame
 # Objects with a discrepancy category other than AGREEMENT
 ObjectDiscrepancy[] discrepancies
 
-# Trigger decisions in this frame (empty in most frames; includes suppressed triggers)
+# Trigger decisions in this frame (includes suppressed triggers)
 TriggerEvent[] triggers
 
 # Rolling-window aggregated metrics and temporal state

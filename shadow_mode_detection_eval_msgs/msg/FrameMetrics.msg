@@ -32,7 +32,6 @@ float64 discrepancy_score
 float64[] score_components
 
 # Common-mode check: mean signed residuals (candidate - baseline) over accepted pairs.
-# A clear non-zero mean with low spread indicates a scene-wide offset.
 float64 mean_dx            # [m] in the object-list frame
 float64 mean_dy            # [m] in the object-list frame
 float64 mean_offset        # [m] |(mean_dx, mean_dy)|
